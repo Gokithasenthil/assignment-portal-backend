@@ -5,7 +5,8 @@ const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
 const app = express();
-const PORT = 5454;
+const PORT = process.env.PORT || 5454;
+
 
 // Initialize Supabase
 const supabase = createClient(
@@ -92,7 +93,6 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', port: PORT, timestamp: new Date().toISOString() });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Backend server running on http://localhost:${PORT}`);
-  console.log(`📊 Health check: http://localhost:${PORT}/health`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Backend server running on port ${PORT}`);
 });
